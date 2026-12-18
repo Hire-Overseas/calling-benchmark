@@ -1,0 +1,362 @@
+{
+  "version": "1.0.0",
+  "description": "10 realistic, TCPA-compliant US/Canada business inquiry templates for benchmarking human-in-the-loop calling APIs vs. AI voice agents. All phone numbers are fictional 555-01xx placeholders — copy this file and substitute real businesses only when you have a legitimate inquiry.",
+  "scenarios": [
+    {
+      "id": "retail-stock-price",
+      "category": "Local Retail",
+      "title": "Local retail stock & price check",
+      "to": "+12125550100",
+      "business": "Example Neighborhood Hardware",
+      "on_behalf_of": "Alex Rivera",
+      "goal": "Check whether a 20V brushless cordless drill kit is currently in stock for same-day pickup, and ask for the pre-tax retail price and closing time today. Information only; do not reserve stock or place an order.",
+      "context": "Customer plans to pick up in person if available today. Do not leave personal contact details.",
+      "checklist": [
+        "Confirm exact item availability for same-day pickup",
+        "Confirm store closing time today"
+      ],
+      "collect": {
+        "in_stock": {
+          "type": "boolean",
+          "required": true,
+          "description": "Whether the item is in stock for pickup today"
+        },
+        "price_usd": {
+          "type": "number",
+          "description": "Pre-tax price in USD"
+        },
+        "closing_time_today": {
+          "type": "string",
+          "description": "Store closing time today (local time)"
+        },
+        "hold_available": {
+          "type": "boolean",
+          "description": "Whether the store holds in-stock items for same-day pickup"
+        }
+      },
+      "max_minutes": 8,
+      "business_timezone": "America/New_York"
+    },
+    {
+      "id": "restaurant-table-walkin",
+      "category": "Hospitality / Dining",
+      "title": "Restaurant table availability & walk-in policy",
+      "to": "+12125550101",
+      "business": "Example Bistro Downtown",
+      "on_behalf_of": "Alex Rivera",
+      "goal": "Check whether a table for 2 is available this Friday at 7:00 PM local time. If unavailable, ask for the closest open seating times and walk-in or bar-seating policy. Inquiry only; do not book a reservation or agree to cancellation fees.",
+      "context": "Flexible between 6:30 PM and 8:30 PM. Indoor or patio seating both acceptable.",
+      "checklist": [
+        "Confirm 7:00 PM availability for a party of 2",
+        "Ask about walk-in or bar seating options if fully booked"
+      ],
+      "collect": {
+        "available_at_7pm": {
+          "type": "boolean",
+          "required": true,
+          "description": "Whether a table for 2 is available at 7:00 PM"
+        },
+        "alternative_times": {
+          "type": "string",
+          "description": "Closest alternative seating times offered"
+        },
+        "walk_in_policy": {
+          "type": "string",
+          "description": "Walk-in, waitlist, or bar seating policy"
+        },
+        "reservation_method": {
+          "type": "string",
+          "description": "How reservations are accepted (phone, OpenTable, Resy, etc.)"
+        }
+      },
+      "max_minutes": 8,
+      "business_timezone": "America/New_York"
+    },
+    {
+      "id": "equipment-rental-rate",
+      "category": "Equipment Rental",
+      "title": "Equipment rental availability & daily rate",
+      "to": "+13125550102",
+      "business": "Example Metro Tool & Equipment Rental",
+      "on_behalf_of": "Northstar Facilities",
+      "goal": "Ask whether a 19-foot electric scissor lift is available for a 1-day rental next Tuesday, and ask for the daily rental rate, refundable deposit, and whether delivery is offered. Information only; do not book or authorize charges.",
+      "context": "Commercial site pickup or local delivery within 10 miles.",
+      "checklist": [
+        "Confirm daily base rate excluding delivery",
+        "Ask whether delivery is available and the approximate fee"
+      ],
+      "collect": {
+        "available_next_tuesday": {
+          "type": "boolean",
+          "required": true,
+          "description": "Whether a 19-ft electric scissor lift is available"
+        },
+        "daily_rate_usd": {
+          "type": "number",
+          "description": "Daily rental rate in USD"
+        },
+        "deposit_required": {
+          "type": "boolean",
+          "description": "Whether a security deposit is required"
+        },
+        "delivery_available": {
+          "type": "boolean",
+          "description": "Whether local delivery is offered"
+        },
+        "delivery_notes": {
+          "type": "string",
+          "description": "Delivery fee or pickup window details"
+        }
+      },
+      "max_minutes": 10,
+      "business_timezone": "America/Chicago"
+    },
+    {
+      "id": "repair-earliest-slot",
+      "category": "Repair & Maintenance",
+      "title": "Auto or appliance repair earliest appointment slot",
+      "to": "+14155550103",
+      "business": "Example Bay Area Appliance Service",
+      "on_behalf_of": "Alex Rivera",
+      "goal": "Ask for the earliest available diagnostic appointment date for a residential dishwasher that is not draining, plus the diagnostic service-call fee and whether the fee applies toward the repair. Information only; do not book an appointment.",
+      "context": "Standard built-in Bosch dishwasher, out of warranty.",
+      "checklist": [
+        "Confirm earliest available diagnostic date",
+        "Confirm diagnostic fee and whether it is credited toward repair"
+      ],
+      "collect": {
+        "earliest_appointment_date": {
+          "type": "date",
+          "required": true,
+          "description": "Earliest available appointment date in YYYY-MM-DD"
+        },
+        "diagnostic_fee_usd": {
+          "type": "number",
+          "description": "Diagnostic visit fee in USD"
+        },
+        "fee_applied_to_repair": {
+          "type": "boolean",
+          "description": "Whether diagnostic fee is credited toward repair cost"
+        },
+        "services_brand": {
+          "type": "boolean",
+          "description": "Whether the shop services Bosch dishwashers"
+        }
+      },
+      "max_minutes": 10,
+      "business_timezone": "America/Los_Angeles"
+    },
+    {
+      "id": "wholesale-moq-leadtime",
+      "category": "B2B Wholesale / Procurement",
+      "title": "Wholesale supplier MOQ & lead time quote",
+      "to": "+15125550104",
+      "business": "Example Harbor Packaging Supply",
+      "on_behalf_of": "Acme Robotics Purchasing",
+      "goal": "Request the minimum order quantity (MOQ), unit price tier for 500 corrugated shipping cartons (12x12x8 in), and current production/shipping lead time in business days. Information only; do not place an order or open credit terms.",
+      "context": "Standard single-wall 32 ECT kraft corrugated cartons, shipping to Austin, TX.",
+      "checklist": [
+        "Confirm MOQ and unit price for 500 units",
+        "Confirm lead time in business days"
+      ],
+      "collect": {
+        "moq_units": {
+          "type": "number",
+          "required": true,
+          "description": "Minimum order quantity in units"
+        },
+        "unit_price_usd": {
+          "type": "number",
+          "description": "Unit price in USD at 500-unit quantity"
+        },
+        "lead_time_business_days": {
+          "type": "number",
+          "description": "Estimated lead time in business days"
+        },
+        "contact_name": {
+          "type": "string",
+          "description": "Name or department of sales rep quoted"
+        }
+      },
+      "max_minutes": 12,
+      "business_timezone": "America/Chicago"
+    },
+    {
+      "id": "hotel-group-block-rate",
+      "category": "Hospitality / Travel",
+      "title": "Hotel day-use or small group block rate inquiry",
+      "to": "+16175550105",
+      "business": "Example Harborview Hotel",
+      "on_behalf_of": "Northstar Operations",
+      "goal": "Ask whether the hotel offers a 10-room courtesy group block for a 2-night stay next month, the approximate nightly rate range, and the sales desk email or contact for a written quote. Information only; do not hold rooms or sign a contract.",
+      "context": "10 standard king rooms, weekday check-in, no meeting room required.",
+      "checklist": [
+        "Confirm whether a 10-room block qualifies for group rates",
+        "Capture group sales contact name or email if provided"
+      ],
+      "collect": {
+        "offers_group_block": {
+          "type": "boolean",
+          "required": true,
+          "description": "Whether 10 rooms qualifies for a group block"
+        },
+        "estimated_nightly_rate_usd": {
+          "type": "number",
+          "description": "Estimated nightly room rate in USD"
+        },
+        "courtesy_block_allowed": {
+          "type": "boolean",
+          "description": "Whether a courtesy (no attrition) block is available"
+        },
+        "sales_contact_info": {
+          "type": "string",
+          "description": "Group sales contact name, email, or extension"
+        }
+      },
+      "max_minutes": 12,
+      "business_timezone": "America/New_York"
+    },
+    {
+      "id": "event-venue-capacity",
+      "category": "Events & Venues",
+      "title": "Event venue capacity & date availability",
+      "to": "+13055550106",
+      "business": "Example Loft Event Space",
+      "on_behalf_of": "Northstar Events",
+      "goal": "Check whether the private event room can accommodate 40 seated guests for a weekday evening dinner next month, ask for the food-and-beverage minimum or room rental fee, and whether outside A/V is permitted. Information only; do not place a hold.",
+      "context": "Corporate team dinner, 6:00 PM to 9:30 PM, seated plated or family-style.",
+      "checklist": [
+        "Confirm seated capacity for 40 guests",
+        "Ask for room fee or F&B minimum"
+      ],
+      "collect": {
+        "fits_40_seated": {
+          "type": "boolean",
+          "required": true,
+          "description": "Whether the room accommodates 40 seated guests"
+        },
+        "minimum_spend_usd": {
+          "type": "number",
+          "description": "Room rental fee or F&B minimum in USD"
+        },
+        "outside_av_allowed": {
+          "type": "boolean",
+          "description": "Whether outside A/V equipment is permitted"
+        },
+        "booking_notes": {
+          "type": "string",
+          "description": "Key booking steps or next-month availability notes"
+        }
+      },
+      "max_minutes": 10,
+      "business_timezone": "America/New_York"
+    },
+    {
+      "id": "optical-lens-quote",
+      "category": "Healthcare / Optical Retail",
+      "title": "Optical / pharmacy cash price & lead time quote",
+      "to": "+12125550107",
+      "business": "Example City Optical",
+      "on_behalf_of": "Alex Rivera",
+      "goal": "Ask for the self-pay price for a 30-day supply (one 30-pack box per eye) of standard daily disposable silicone hydrogel contact lenses, whether they are kept in stock for pickup, and the order lead time for pickup or delivery. Information only; do not place an order or share personal details.",
+      "context": "Standard spherical prescription, same power both eyes, paying out of pocket.",
+      "checklist": [
+        "Confirm per-box and 2-box total price",
+        "Confirm in-stock status and order lead time"
+      ],
+      "collect": {
+        "in_stock": {
+          "type": "boolean",
+          "required": true,
+          "description": "Whether the lenses are in stock for immediate pickup"
+        },
+        "price_per_box_usd": {
+          "type": "number",
+          "description": "Cash price per 30-pack box in USD"
+        },
+        "pickup_lead_time": {
+          "type": "string",
+          "description": "Estimated lead time for pickup if ordered"
+        },
+        "delivery_lead_time": {
+          "type": "string",
+          "description": "Estimated lead time for delivery if offered"
+        }
+      },
+      "max_minutes": 10,
+      "business_timezone": "America/New_York"
+    },
+    {
+      "id": "freight-dock-hours",
+      "category": "Logistics & Freight",
+      "title": "Shipping / freight dock hours & appointment requirement",
+      "to": "+14045550108",
+      "business": "Example Peachtree Distribution Center",
+      "on_behalf_of": "Acme Robotics Logistics",
+      "goal": "Confirm receiving dock operating hours for palletized LTL deliveries, whether a delivery appointment is mandatory, and how far in advance appointments must be scheduled. Information only; do not schedule a delivery.",
+      "context": "2 standard 48x40 pallets arriving on a 53-foot dry van.",
+      "checklist": [
+        "Confirm receiving dock hours",
+        "Confirm whether an LTL delivery appointment is required"
+      ],
+      "collect": {
+        "appointment_required": {
+          "type": "boolean",
+          "required": true,
+          "description": "Whether an LTL delivery appointment is required"
+        },
+        "dock_hours": {
+          "type": "string",
+          "required": true,
+          "description": "Receiving dock operating hours"
+        },
+        "advance_notice_hours": {
+          "type": "number",
+          "description": "Minimum hours in advance to book an appointment"
+        },
+        "scheduling_channel": {
+          "type": "string",
+          "description": "Phone, email, or portal used to schedule dock appointments"
+        }
+      },
+      "max_minutes": 10,
+      "business_timezone": "America/New_York"
+    },
+    {
+      "id": "contractor-service-area",
+      "category": "Local Trade Services",
+      "title": "Contractor business hours & service area check",
+      "to": "+14165550109",
+      "business": "Example Maple Leaf Commercial HVAC",
+      "on_behalf_of": "Northstar Facilities",
+      "goal": "Confirm whether the company services commercial rooftop HVAC units in downtown Toronto (postal prefix M5V), their standard dispatch hours, and whether they offer preventative maintenance agreements. Information only; do not book service.",
+      "context": "Small 4,000 sq ft commercial office space.",
+      "checklist": [
+        "Confirm service coverage for postal area M5V",
+        "Confirm standard operating hours"
+      ],
+      "collect": {
+        "serves_area": {
+          "type": "boolean",
+          "required": true,
+          "description": "Whether downtown Toronto M5V is in their service area"
+        },
+        "business_hours": {
+          "type": "string",
+          "required": true,
+          "description": "Standard service and dispatch hours"
+        },
+        "offers_maintenance_plan": {
+          "type": "boolean",
+          "description": "Whether preventative maintenance contracts are offered"
+        },
+        "after_hours_emergency": {
+          "type": "boolean",
+          "description": "Whether 24/7 or after-hours emergency dispatch is available"
+        }
+      },
+      "max_minutes": 8,
+      "business_timezone": "America/Toronto"
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Hire-Overseas/calling-benchmark/blob/main/results/schema.json",
+  "title": "Calling Benchmark Run Artifact",
+  "description": "Standardized JSON artifact produced by calling-benchmark for transparent, reproducible benchmark submissions.",
+  "type": "object",
+  "required": ["summary", "runs"],
+  "additionalProperties": false,
+  "properties": {
+    "summary": {
+      "type": "object",
+      "required": [
+        "benchmark_version",
+        "provider",
+        "dry_run",
+        "generated_at",
+        "scenarios_file",
+        "total_scenarios",
+        "dialed_calls",
+        "completed_calls",
+        "failed_calls",
+        "no_answer_calls",
+        "declined_or_canceled_calls",
+        "error_or_timeout_calls",
+        "completion_rate_of_dialed_pct",
+        "request_to_connected_p50_seconds",
+        "request_to_connected_p90_seconds",
+        "request_to_completed_p50_seconds",
+        "request_to_completed_p90_seconds",
+        "duration_p50_seconds",
+        "schema_pass_rate_pct",
+        "mean_field_compliance_pct",
+        "mean_field_populated_pct",
+        "qa_rated_calls",
+        "mean_qa_score_0_to_3",
+        "total_cost_usd",
+        "cost_per_completed_call_usd"
+      ],
+      "properties": {
+        "benchmark_version": { "type": "string" },
+        "provider": { "enum": ["humancalls", "vapi", "mock"] },
+        "dry_run": { "type": "boolean" },
+        "generated_at": { "type": "string", "format": "date-time" },
+        "scenarios_file": { "type": "string" },
+        "total_scenarios": { "type": "integer", "minimum": 0 },
+        "dialed_calls": { "type": "integer", "minimum": 0 },
+        "completed_calls": { "type": "integer", "minimum": 0 },
+        "failed_calls": { "type": "integer", "minimum": 0 },
+        "no_answer_calls": { "type": "integer", "minimum": 0 },
+        "declined_or_canceled_calls": { "type": "integer", "minimum": 0 },
+        "error_or_timeout_calls": { "type": "integer", "minimum": 0 },
+        "completion_rate_of_dialed_pct": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
+        "request_to_connected_p50_seconds": { "type": ["number", "null"], "minimum": 0 },
+        "request_to_connected_p90_seconds": { "type": ["number", "null"], "minimum": 0 },
+        "request_to_completed_p50_seconds": { "type": ["number", "null"], "minimum": 0 },
+        "request_to_completed_p90_seconds": { "type": ["number", "null"], "minimum": 0 },
+        "duration_p50_seconds": { "type": ["number", "null"], "minimum": 0 },
+        "schema_pass_rate_pct": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
+        "mean_field_compliance_pct": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
+        "mean_field_populated_pct": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
+        "qa_rated_calls": { "type": "integer", "minimum": 0 },
+        "mean_qa_score_0_to_3": { "type": ["number", "null"], "minimum": 0, "maximum": 3 },
+        "total_cost_usd": { "type": "number", "minimum": 0 },
+        "cost_per_completed_call_usd": { "type": ["number", "null"], "minimum": 0 }
+      }
+    },
+    "runs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "scenario_id",
+          "scenario_title",
+          "category",
+          "provider",
+          "status",
+          "dialed",
+          "requested_at",
+          "collect",
+          "schema_validation"
+        ],
+        "properties": {
+          "scenario_id": { "type": "string" },
+          "scenario_title": { "type": "string" },
+          "category": { "type": "string" },
+          "provider": { "enum": ["humancalls", "vapi", "mock"] },
+          "provider_call_id": { "type": ["string", "null"] },
+          "status": {
+            "enum": ["completed", "failed", "no_answer", "declined", "canceled", "timeout", "error"]
+          },
+          "dialed": { "type": "boolean" },
+          "requested_at": { "type": "string", "format": "date-time" },
+          "connected_at": { "type": ["string", "null"] },
+          "completed_at": { "type": ["string", "null"] },
+          "request_to_connected_seconds": { "type": ["number", "null"] },
+          "request_to_completed_seconds": { "type": ["number", "null"] },
+          "duration_seconds": { "type": ["number", "null"] },
+          "billed_minutes": { "type": ["number", "null"] },
+          "cost_usd": { "type": ["number", "null"] },
+          "attempts": { "type": ["integer", "null"] },
+          "collect": { "type": "object" },
+          "outcome": { "type": ["object", "null"] },
+          "summary": { "type": ["string", "null"] },
+          "transcript": {
+            "type": ["array", "null"],
+            "items": {
+              "type": "object",
+              "required": ["speaker", "text"],
+              "properties": {
+                "speaker": { "type": "string" },
+                "text": { "type": "string" },
+                "start_seconds": { "type": "number" },
+                "end_seconds": { "type": "number" },
+                "recording_sid": { "type": "string" }
+              }
+            }
+          },
+          "recording_url": { "type": ["string", "null"] },
+          "transcript_url": { "type": ["string", "null"] },
+          "error": { "type": ["string", "null"] },
+          "schema_validation": {
+            "type": "object",
+            "required": [
+              "schema_pass",
+              "total_fields",
+              "required_fields",
+              "valid_fields",
+              "populated_fields",
+              "required_populated",
+              "compliance_pct",
+              "populated_pct",
+              "errors"
+            ],
+            "properties": {
+              "schema_pass": { "type": "boolean" },
+              "total_fields": { "type": "integer", "minimum": 0 },
+              "required_fields": { "type": "integer", "minimum": 0 },
+              "valid_fields": { "type": "integer", "minimum": 0 },
+              "populated_fields": { "type": "integer", "minimum": 0 },
+              "required_populated": { "type": "integer", "minimum": 0 },
+              "compliance_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+              "populated_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+              "errors": { "type": "array" }
+            }
+          },
+          "manual_qa": {
+            "type": ["object", "null"],
+            "properties": {
+              "score": { "type": "integer", "enum": [0, 1, 2, 3] },
+              "notes": { "type": "string" },
+              "reviewer": { "type": "string" },
+              "reviewed_at": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}
